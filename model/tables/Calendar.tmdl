@@ -1,0 +1,46 @@
+table Calendar
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: date
+
+	column 'Week Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: week_number
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: week_start
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column Year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: year
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document ( File.Contents ( DataFolder & "calendar.csv" ), [Delimiter = ",", Encoding = 65001] ),
+				    Headers = Table.PromoteHeaders ( Source, [PromoteAllScalars = true] )
+				in
+				    Headers

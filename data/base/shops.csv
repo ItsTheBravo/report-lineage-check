@@ -1,0 +1,41 @@
+shop_key,shop_name,region,channel,size_band,weekly_target,opened_year
+1,Shop 001,West,Corner Shop,Small,450.00,2016
+2,Shop 002,East,Forecourt,Medium,950.00,2019
+3,Shop 003,North,Forecourt,Medium,850.00,2022
+4,Shop 004,South,Forecourt,Medium,950.00,2017
+5,Shop 005,South,Supermarket,Medium,800.00,2009
+6,Shop 006,North,Corner Shop,Small,550.00,2020
+7,Shop 007,West,Corner Shop,Small,450.00,2010
+8,Shop 008,South,Corner Shop,Small,400.00,2017
+9,Shop 009,West,Corner Shop,Small,450.00,2018
+10,Shop 010,North,Supermarket,Large,1700.00,2013
+11,Shop 011,West,Corner Shop,Medium,900.00,2011
+12,Shop 012,North,Corner Shop,Small,450.00,2016
+13,Shop 013,East,Supermarket,Large,1900.00,2009
+14,Shop 014,West,Forecourt,Medium,850.00,2011
+15,Shop 015,West,Forecourt,Small,450.00,2018
+16,Shop 016,East,Corner Shop,Small,500.00,2011
+17,Shop 017,South,Corner Shop,Medium,1000.00,2013
+18,Shop 018,East,Supermarket,Large,1750.00,2013
+19,Shop 019,East,Forecourt,Medium,900.00,2011
+20,Shop 020,North,Forecourt,Medium,900.00,2023
+21,Shop 021,West,Supermarket,Large,1800.00,2010
+22,Shop 022,North,Forecourt,Medium,900.00,2020
+23,Shop 023,South,Corner Shop,Small,450.00,2017
+24,Shop 024,West,Corner Shop,Small,500.00,2015
+25,Shop 025,South,Corner Shop,Medium,850.00,2015
+26,Shop 026,North,Corner Shop,Small,500.00,2024
+27,Shop 027,East,Corner Shop,Small,450.00,2014
+28,Shop 028,South,Supermarket,Large,2150.00,2010
+29,Shop 029,North,Forecourt,Medium,950.00,2023
+30,Shop 030,West,Supermarket,Large,1950.00,2014
+31,Shop 031,North,Supermarket,Large,1900.00,2013
+32,Shop 032,North,Corner Shop,Medium,1150.00,2018
+33,Shop 033,East,Forecourt,Small,400.00,2010
+34,Shop 034,East,Forecourt,Large,1900.00,2022
+35,Shop 035,South,Corner Shop,Small,400.00,2017
+36,Shop 036,South,Corner Shop,Small,450.00,2018
+37,Shop 037,East,Corner Shop,Small,600.00,2009
+38,Shop 038,South,Forecourt,Large,1950.00,2023
+39,Shop 039,North,Corner Shop,Small,450.00,2015
+40,Shop 040,West,Corner Shop,Small,450.00,2020

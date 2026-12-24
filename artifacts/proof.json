@@ -1,0 +1,1076 @@
+{
+  "model": {
+    "tables": 6,
+    "columns": 37,
+    "measures": 18
+  },
+  "scripts": {
+    "files": 6,
+    "queries": 13,
+    "slides": 11
+  },
+  "names_followed": {
+    "table": 5,
+    "column": 21,
+    "measure": 17
+  },
+  "renamed_names_slides_depend_on": {
+    "total": 43,
+    "caught": 43,
+    "slides_right": 43,
+    "lines_right": 43,
+    "suggested_new_name": 43,
+    "only_inside_a_formula": 19,
+    "only_inside_a_formula_caught": 19
+  },
+  "renamed_names_no_slide_depends_on": {
+    "total": 13,
+    "quiet": 13,
+    "left_out_because_a_relationship_uses_them": [
+      "Products[Product Key]",
+      "Sales[Date]",
+      "Sales[Product Key]",
+      "Sales[Shop Key]",
+      "Visits[Visit Date]"
+    ]
+  },
+  "harmless_changes": {
+    "total": 9,
+    "quiet": 9
+  },
+  "things_it_cannot_read": {
+    "total": 3,
+    "not_checked": 3
+  },
+  "all_ok": true,
+  "cases": {
+    "renamed_names_slides_depend_on": [
+      {
+        "kind": "table",
+        "name": "Calendar",
+        "new_name": "Calendar v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2",
+          "Field Visit Review 3",
+          "Field Visit Review 4",
+          "Field Visit Review 5",
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 3",
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5",
+          "Weekly Sales Review 6"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2",
+          "Field Visit Review 3",
+          "Field Visit Review 4",
+          "Field Visit Review 5",
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 3",
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5",
+          "Weekly Sales Review 6"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Calendar[Date]",
+        "new_name": "Date v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Calendar[Week Number]",
+        "new_name": "Week Number v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2",
+          "Field Visit Review 3",
+          "Field Visit Review 4",
+          "Field Visit Review 5",
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 3",
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5",
+          "Weekly Sales Review 6"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2",
+          "Field Visit Review 3",
+          "Field Visit Review 4",
+          "Field Visit Review 5",
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 3",
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5",
+          "Weekly Sales Review 6"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Calendar[Week Start]",
+        "new_name": "Week Start v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 3",
+          "Weekly Sales Review 3"
+        ],
+        "reported_slides": [
+          "Field Visit Review 3",
+          "Weekly Sales Review 3"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Net Sales]",
+        "new_name": "Net Sales v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 3",
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 3",
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Gross Sales]",
+        "new_name": "Gross Sales v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 6"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 6"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Units]",
+        "new_name": "Units v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 5"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Gross Margin]",
+        "new_name": "Gross Margin v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 3"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 3"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Gross Margin %]",
+        "new_name": "Gross Margin % v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 3"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 3"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Discount %]",
+        "new_name": "Discount % v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 6"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 6"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Net Sales LW]",
+        "new_name": "Net Sales LW v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Net Sales vs LW %]",
+        "new_name": "Net Sales vs LW % v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Sales Target]",
+        "new_name": "Sales Target v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Sales vs Target %]",
+        "new_name": "Sales vs Target % v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Visit Count]",
+        "new_name": "Visit Count v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2",
+          "Field Visit Review 5"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2",
+          "Field Visit Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Shops Visited]",
+        "new_name": "Shops Visited v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 3"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 3"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Visit Coverage %]",
+        "new_name": "Visit Coverage % v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 3"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 3"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Orders Taken]",
+        "new_name": "Orders Taken v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Order Rate %]",
+        "new_name": "Order Rate % v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Display Compliance %]",
+        "new_name": "Display Compliance % v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 4",
+          "Field Visit Review 5"
+        ],
+        "reported_slides": [
+          "Field Visit Review 4",
+          "Field Visit Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Avg Visit Minutes]",
+        "new_name": "Avg Visit Minutes v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "table",
+        "name": "Products",
+        "new_name": "Products v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Products[Product Name]",
+        "new_name": "Product Name v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 5"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Products[Category]",
+        "new_name": "Category v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 4"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 4"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "table",
+        "name": "Sales",
+        "new_name": "Sales v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 3",
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5",
+          "Weekly Sales Review 6"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 3",
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5",
+          "Weekly Sales Review 6"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Sales[Units]",
+        "new_name": "Units v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 5"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Sales[Gross Amount]",
+        "new_name": "Gross Amount v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 6"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 6"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Sales[Discount Amount]",
+        "new_name": "Discount Amount v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 6"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 6"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Sales[Net Amount]",
+        "new_name": "Net Amount v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 3",
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 3",
+          "Weekly Sales Review 4",
+          "Weekly Sales Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Sales[Cost Amount]",
+        "new_name": "Cost Amount v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 3"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 3"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Sales[Line Margin]",
+        "new_name": "Line Margin v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 3"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 3"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "table",
+        "name": "Shops",
+        "new_name": "Shops v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2",
+          "Field Visit Review 3",
+          "Field Visit Review 4",
+          "Field Visit Review 5",
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 6"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2",
+          "Field Visit Review 3",
+          "Field Visit Review 4",
+          "Field Visit Review 5",
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2",
+          "Weekly Sales Review 6"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Shops[Shop Key]",
+        "new_name": "Shop Key v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 3"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 3"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Shops[Shop Name]",
+        "new_name": "Shop Name v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 5"
+        ],
+        "reported_slides": [
+          "Field Visit Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Shops[Region]",
+        "new_name": "Region v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 2",
+          "Field Visit Review 4",
+          "Weekly Sales Review 2"
+        ],
+        "reported_slides": [
+          "Field Visit Review 2",
+          "Field Visit Review 4",
+          "Weekly Sales Review 2"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Shops[Channel]",
+        "new_name": "Channel v2",
+        "depended_on": true,
+        "through_a_formula": false,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 5",
+          "Weekly Sales Review 6"
+        ],
+        "reported_slides": [
+          "Field Visit Review 5",
+          "Weekly Sales Review 6"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Shops[Weekly Target]",
+        "new_name": "Weekly Target v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2"
+        ],
+        "reported_slides": [
+          "Weekly Sales Review 1",
+          "Weekly Sales Review 2"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "table",
+        "name": "Visits",
+        "new_name": "Visits v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2",
+          "Field Visit Review 3",
+          "Field Visit Review 4",
+          "Field Visit Review 5"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2",
+          "Field Visit Review 3",
+          "Field Visit Review 4",
+          "Field Visit Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Visits[Shop Key]",
+        "new_name": "Shop Key v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 3"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 3"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Visits[Duration Minutes]",
+        "new_name": "Duration Minutes v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Visits[Order Taken]",
+        "new_name": "Order Taken v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2"
+        ],
+        "reported_slides": [
+          "Field Visit Review 1",
+          "Field Visit Review 2"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Visits[Displays Checked]",
+        "new_name": "Displays Checked v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 4",
+          "Field Visit Review 5"
+        ],
+        "reported_slides": [
+          "Field Visit Review 4",
+          "Field Visit Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      },
+      {
+        "kind": "column",
+        "name": "Visits[Displays Compliant]",
+        "new_name": "Displays Compliant v2",
+        "depended_on": true,
+        "through_a_formula": true,
+        "caught": true,
+        "expected_slides": [
+          "Field Visit Review 4",
+          "Field Visit Review 5"
+        ],
+        "reported_slides": [
+          "Field Visit Review 4",
+          "Field Visit Review 5"
+        ],
+        "slides_right": true,
+        "lines_right": true,
+        "suggested_new_name": true
+      }
+    ],
+    "renamed_names_no_slide_depends_on": [
+      {
+        "kind": "column",
+        "name": "Calendar[Month]",
+        "new_name": "Month v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "column",
+        "name": "Calendar[Month Number]",
+        "new_name": "Month Number v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "column",
+        "name": "Calendar[Year]",
+        "new_name": "Year v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "table",
+        "name": "Measures",
+        "new_name": "Measures v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "measure",
+        "name": "[Cost of Sales]",
+        "new_name": "Cost of Sales v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "column",
+        "name": "Measures[Placeholder]",
+        "new_name": "Placeholder v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "column",
+        "name": "Products[Pack Size]",
+        "new_name": "Pack Size v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "column",
+        "name": "Products[List Price]",
+        "new_name": "List Price v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "column",
+        "name": "Sales[Sale ID]",
+        "new_name": "Sale ID v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "column",
+        "name": "Shops[Size Band]",
+        "new_name": "Size Band v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "column",
+        "name": "Shops[Opened Year]",
+        "new_name": "Opened Year v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "column",
+        "name": "Visits[Visit ID]",
+        "new_name": "Visit ID v2",
+        "depended_on": false,
+        "quiet": true
+      },
+      {
+        "kind": "column",
+        "name": "Visits[Rep]",
+        "new_name": "Rep v2",
+        "depended_on": false,
+        "quiet": true
+      }
+    ],
+    "harmless_changes": [
+      {
+        "change": "change a comment inside a measure's DAX",
+        "exit_code": 0,
+        "quiet": true
+      },
+      {
+        "change": "change a measure's format string",
+        "exit_code": 0,
+        "quiet": true
+      },
+      {
+        "change": "change a measure's display folder",
+        "exit_code": 0,
+        "quiet": true
+      },
+      {
+        "change": "change the spaces inside a measure's DAX",
+        "exit_code": 0,
+        "quiet": true
+      },
+      {
+        "change": "add a column nobody uses to a table",
+        "exit_code": 0,
+        "quiet": true
+      },
+      {
+        "change": "add a comment line to a script",
+        "exit_code": 0,
+        "quiet": true
+      },
+      {
+        "change": "mention an old name in a script comment",
+        "exit_code": 0,
+        "quiet": true
+      },
+      {
+        "change": "add a commented-out query to a script",
+        "exit_code": 0,
+        "quiet": true
+      },
+      {
+        "change": "change a comment inside a query's DAX",
+        "exit_code": 0,
+        "quiet": true
+      }
+    ],
+    "things_it_cannot_read": [
+      {
+        "change": "there is no model folder",
+        "exit_code": 2,
+        "not_checked": true
+      },
+      {
+        "change": "a query is built from a value only known while the script runs",
+        "exit_code": 2,
+        "not_checked": true
+      },
+      {
+        "change": "a script is not valid Python",
+        "exit_code": 2,
+        "not_checked": true
+      }
+    ]
+  }
+}

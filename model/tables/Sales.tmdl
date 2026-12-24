@@ -1,0 +1,71 @@
+table Sales
+
+	column 'Sale ID'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sale_id
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: date
+
+	column 'Shop Key'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: shop_key
+
+	column 'Product Key'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column Units
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: units
+
+	column 'Gross Amount'
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+	column 'Discount Amount'
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+	column 'Net Amount'
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: net_amount
+
+	column 'Cost Amount'
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: cost_amount
+
+	/// Net amount less cost amount for the line.
+	column 'Line Margin' = [Net Amount] - [Cost Amount]
+		dataType: double
+		isDataTypeInferred
+		formatString: #,0.00
+		summarizeBy: sum
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document ( File.Contents ( DataFolder & "sales.csv" ), [Delimiter = ",", Encoding = 65001] ),
+				    Headers = Table.PromoteHeaders ( Source, [PromoteAllScalars = true] )
+				in
+				    Headers

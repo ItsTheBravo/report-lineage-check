@@ -1,0 +1,98 @@
+table Measures
+
+	measure 'Net Sales' = SUM ( Sales[Net Amount] )
+		formatString: #,0
+		displayFolder: Sales
+
+	measure 'Gross Sales' = SUM ( Sales[Gross Amount] )
+		formatString: #,0
+		displayFolder: Sales
+
+	measure Units = SUM ( Sales[Units] )
+		formatString: #,0
+		displayFolder: Sales
+
+	measure 'Cost of Sales' = SUM ( Sales[Cost Amount] )
+		formatString: #,0
+		displayFolder: Sales
+
+	/// Net sales less cost of sales.
+	measure 'Gross Margin' = SUM ( Sales[Line Margin] )
+		formatString: #,0
+		displayFolder: Sales
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: Sales
+
+	measure 'Discount %' = DIVIDE ( SUM ( Sales[Discount Amount] ), [Gross Sales] )
+		formatString: 0.0%
+		displayFolder: Sales
+
+	/// Net sales for the same days, seven days earlier.
+	measure 'Net Sales LW' =
+			// Same days, seven days earlier
+			CALCULATE (
+				[Net Sales],
+				DATEADD ( 'Calendar'[Date], -7, DAY )
+			)
+		formatString: #,0
+		displayFolder: Sales
+
+	measure 'Net Sales vs LW %' = DIVIDE ( [Net Sales] - [Net Sales LW], [Net Sales LW] )
+		formatString: 0.0%
+		displayFolder: Sales
+
+	/// Weekly target of the shops in view, times the weeks in view.
+	measure 'Sales Target' = ```
+			VAR WeeksInView = DISTINCTCOUNT ( 'Calendar'[Week Number] )
+			VAR WeeklyTarget = SUMX ( Shops, [Weekly Target] )
+			RETURN
+				WeeklyTarget * WeeksInView
+			```
+		formatString: #,0
+		displayFolder: Targets
+
+	measure 'Sales vs Target %' = DIVIDE ( [Net Sales], [Sales Target] )
+		formatString: 0.0%
+		displayFolder: Targets
+
+	measure 'Visit Count' = COUNTROWS ( Visits )
+		formatString: #,0
+		displayFolder: Visits
+
+	measure 'Shops Visited' = DISTINCTCOUNT ( Visits[Shop Key] )
+		formatString: #,0
+		displayFolder: Visits
+
+	/// Share of shops that had at least one visit.
+	measure 'Visit Coverage %' = DIVIDE ( [Shops Visited], DISTINCTCOUNT ( Shops[Shop Key] ) )
+		formatString: 0.0%
+		displayFolder: Visits
+
+	measure 'Orders Taken' = CALCULATE ( [Visit Count], Visits[Order Taken] = 1 )
+		formatString: #,0
+		displayFolder: Visits
+
+	measure 'Order Rate %' = DIVIDE ( [Orders Taken], [Visit Count] )
+		formatString: 0.0%
+		displayFolder: Visits
+
+	/// Share of checked displays that met the standard.
+	measure 'Display Compliance %' = DIVIDE ( SUM ( Visits[Displays Compliant] ), SUM ( Visits[Displays Checked] ) )
+		formatString: 0.0%
+		displayFolder: Visits
+
+	measure 'Avg Visit Minutes' = AVERAGE ( Visits[Duration Minutes] )
+		formatString: 0.0
+		displayFolder: Visits
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+	partition Measures = calculated
+		mode: import
+		source = ROW ( "Placeholder", BLANK () )

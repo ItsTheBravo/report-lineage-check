@@ -1,0 +1,19 @@
+relationship sales_to_shops
+	fromColumn: Sales.'Shop Key'
+	toColumn: Shops.'Shop Key'
+
+relationship sales_to_products
+	fromColumn: Sales.'Product Key'
+	toColumn: Products.'Product Key'
+
+relationship sales_to_calendar
+	fromColumn: Sales.Date
+	toColumn: Calendar.Date
+
+relationship visits_to_shops
+	fromColumn: Visits.'Shop Key'
+	toColumn: Shops.'Shop Key'
+
+relationship visits_to_calendar
+	fromColumn: Visits.'Visit Date'
+	toColumn: Calendar.Date

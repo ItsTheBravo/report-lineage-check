@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Where each slide's figures come from</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f3f5f8;
+  --card: #ffffff;
+  --line: #d5dce4;
+  --ink: #1b2733;
+  --muted: #4a5866;
+  --link: #0b4f9c;
+  --btn: #0b4f9c;
+  --btn-ink: #ffffff;
+  --btn-hover: #073a73;
+  --btn-off: #e4e8ed;
+  --btn-off-ink: #4f5b68;
+  --border: #5a6877;
+  --focus: #0b1f3a;
+  --code: #eef1f5;
+  --code-ink: #1b2733;
+  --skip: #0b1f3a;
+  --skip-ink: #ffffff;
+  --measure: #ece4f7;
+  --measure-ink: #4b2a7b;
+  --column: #ddf3ea;
+  --column-ink: #0a5a45;
+  --table: #fbe9d0;
+  --table-ink: #7a3f00;
+  --other: #e4e8ed;
+  --other-ink: #34414e;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Long names wrap instead of pushing the page wider. Old browsers keep the first line. */
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9375rem;
+}
+p { margin: 0 0 0.75rem; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.page { max-width: 56rem; margin: 0 auto; padding: 1rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; top: -6rem; left: 0.5rem; z-index: 10;
+  display: flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem;
+  color: var(--skip-ink); background: var(--skip);
+  border-radius: 0.5rem; font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 0.5rem; }
+
+.top { padding: 0.5rem 0 0.75rem; }
+.company { margin: 0; color: var(--muted); font-weight: 600; }
+h1 { margin: 0.15rem 0 0.75rem; font-size: 1.625rem; }
+.intro { max-width: 42rem; }
+.counts { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.9375rem; }
+
+.panel, .toc, .slide, .empty {
+  margin: 0 0 1rem; padding: 1rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem;
+}
+.slide { scroll-margin-top: 0.5rem; }
+
+label { display: block; margin: 0 0 0.35rem; font-weight: 600; }
+select {
+  display: block; width: 100%; min-height: 48px; padding: 0.5rem 0.75rem;
+  font: inherit; color: var(--ink); background: var(--card);
+  border: 2px solid var(--border); border-radius: 0.5rem;
+}
+.field { margin: 0; }
+.pick-row .field { margin-bottom: 0.75rem; }
+.steps { display: flex; gap: 0.75rem; }
+button {
+  flex: 1 1 0; min-height: 44px; padding: 0.5rem 1rem;
+  font: inherit; font-weight: 600; color: var(--btn-ink); background: var(--btn);
+  border: 2px solid var(--btn); border-radius: 0.5rem;
+}
+button:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+button[aria-disabled="true"] {
+  color: var(--btn-off-ink); background: var(--btn-off); border: 2px dashed var(--border);
+}
+.by-name { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.name-result { display: none; margin-top: 1rem; }
+.name-result.on { display: block; }
+
+.js-only { display: none; }
+html.js .js-only { display: block; }
+html.js .no-js-only { display: none; }
+html.js .slide { display: none; }
+html.js .slide.current { display: block; }
+
+.toc h2 { font-size: 1.125rem; }
+.toc h3 { margin: 0.75rem 0 0; font-size: 1rem; }
+.links { margin: 0; padding: 0; list-style: none; }
+.links a { display: flex; align-items: center; min-height: 44px; padding: 0.35rem 0; }
+
+.eyebrow { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.slide h2 { margin: 0.1rem 0 0.75rem; font-size: 1.375rem; }
+.summary { font-weight: 600; }
+.query { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+.query h3 { margin: 0 0 0.25rem; font-size: 1.0625rem; }
+.query h4 { margin: 1rem 0 0; font-size: 1rem; }
+
+details { margin: 0.25rem 0; }
+summary { min-height: 44px; padding: 0.6rem 0; color: var(--link); font-weight: 600; }
+summary:hover { text-decoration: underline; }
+code {
+  padding: 0.05rem 0.25rem; background: var(--code); color: var(--code-ink);
+  border-radius: 0.25rem;
+}
+pre {
+  margin: 0.25rem 0 0.75rem; padding: 0.75rem; max-width: 100%; overflow-x: auto;
+  background: var(--code); color: var(--code-ink);
+  border: 1px solid var(--line); border-radius: 0.5rem; line-height: 1.5;
+}
+pre code { padding: 0; background: none; }
+
+.tree, .tree ul { margin: 0; padding: 0; list-style: none; }
+.tree ul { margin: 0.25rem 0 0; padding-left: 0.6rem; border-left: 3px solid var(--line); }
+.node { margin: 0.75rem 0 0; }
+.node-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.label { font-weight: 600; }
+.meta { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+.uses-label { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9375rem; font-weight: 600; }
+.badge {
+  display: inline-block; padding: 0.1rem 0.5rem; border-radius: 0.25rem;
+  font-size: 0.875rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.5;
+}
+.badge-measure { color: var(--measure-ink); background: var(--measure); }
+.badge-column { color: var(--column-ink); background: var(--column); }
+.badge-table { color: var(--table-ink); background: var(--table); }
+.badge-other { color: var(--other-ink); background: var(--other); }
+
+footer { margin: 1rem 0 0; padding: 1rem 0 1.5rem; border-top: 1px solid var(--line); }
+footer p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+
+@media (min-width: 40rem) {
+  .page { padding: 1.5rem; }
+  h1 { font-size: 2rem; }
+  .panel, .toc, .slide, .empty { padding: 1.5rem; }
+  .tree ul { margin-left: 0.25rem; padding-left: 1rem; }
+  .pick-row { display: flex; align-items: flex-end; gap: 1rem; }
+  .pick-row .field { flex: 1 1 0; min-width: 0; margin-bottom: 0; }
+  button { flex: 0 0 auto; min-width: 8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" id="skip-link" href="#slides">Skip to the slide</a>
+<div class="page">
+<header class="top">
+<p class="company">Example Drinks Co</p>
+<h1>Where each slide's figures come from</h1>
+<p class="intro">Rename or delete a column or measure in the model and some slides break. Pick a slide to see exactly what it depends on.</p>
+<p class="counts">6 tables, 37 columns, 18 measures, 13 queries, 11 slides</p>
+</header>
+<main>
+<p id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="panel js-only">
+<div class="pick-row">
+<div class="field">
+<label for="slide-picker">Pick a slide</label>
+<select id="slide-picker">
+<optgroup label="Field Visit Review">
+<option value="field-visit-review-1">1. Visits at a glance</option>
+<option value="field-visit-review-2">2. Visits and orders by region</option>
+<option value="field-visit-review-3">3. Shop coverage, last 8 weeks</option>
+<option value="field-visit-review-4">4. Display compliance by region</option>
+<option value="field-visit-review-5">5. Lowest display compliance</option>
+</optgroup>
+<optgroup label="Weekly Sales Review">
+<option value="weekly-sales-review-1">1. This week at a glance</option>
+<option value="weekly-sales-review-2">2. Net sales by region</option>
+<option value="weekly-sales-review-3">3. Net sales, last 8 weeks</option>
+<option value="weekly-sales-review-4">4. Sales by category</option>
+<option value="weekly-sales-review-5">5. Top 5 products</option>
+<option value="weekly-sales-review-6">6. Discount rate by channel</option>
+</optgroup>
+</select>
+</div>
+<div class="steps">
+<button type="button" id="prev-slide">Previous</button>
+<button type="button" id="next-slide">Next</button>
+</div>
+</div>
+<div class="field by-name">
+<label for="name-picker">Or start from a name</label>
+<select id="name-picker">
+<option value="">Choose a table, column or measure</option>
+<optgroup label="Tables">
+<option value="by_name_0">Calendar</option>
+<option value="by_name_1">Products</option>
+<option value="by_name_2">Sales</option>
+<option value="by_name_3">Shops</option>
+<option value="by_name_4">Visits</option>
+</optgroup>
+<optgroup label="Columns">
+<option value="by_name_5">Calendar[Date]</option>
+<option value="by_name_6">Calendar[Week Number]</option>
+<option value="by_name_7">Calendar[Week Start]</option>
+<option value="by_name_8">Products[Category]</option>
+<option value="by_name_9">Products[Product Name]</option>
+<option value="by_name_10">Sales[Cost Amount]</option>
+<option value="by_name_11">Sales[Discount Amount]</option>
+<option value="by_name_12">Sales[Gross Amount]</option>
+<option value="by_name_13">Sales[Line Margin]</option>
+<option value="by_name_14">Sales[Net Amount]</option>
+<option value="by_name_15">Sales[Units]</option>
+<option value="by_name_16">Shops[Channel]</option>
+<option value="by_name_17">Shops[Region]</option>
+<option value="by_name_18">Shops[Shop Key]</option>
+<option value="by_name_19">Shops[Shop Name]</option>
+<option value="by_name_20">Shops[Weekly Target]</option>
+<option value="by_name_21">Visits[Displays Checked]</option>
+<option value="by_name_22">Visits[Displays Compliant]</option>
+<option value="by_name_23">Visits[Duration Minutes]</option>
+<option value="by_name_24">Visits[Order Taken]</option>
+<option value="by_name_25">Visits[Shop Key]</option>
+</optgroup>
+<optgroup label="Measures">
+<option value="by_name_26">[Avg Visit Minutes]</option>
+<option value="by_name_27">[Discount %]</option>
+<option value="by_name_28">[Display Compliance %]</option>
+<option value="by_name_29">[Gross Margin %]</option>
+<option value="by_name_30">[Gross Margin]</option>
+<option value="by_name_31">[Gross Sales]</option>
+<option value="by_name_32">[Net Sales LW]</option>
+<option value="by_name_33">[Net Sales vs LW %]</option>
+<option value="by_name_34">[Net Sales]</option>
+<option value="by_name_35">[Order Rate %]</option>
+<option value="by_name_36">[Orders Taken]</option>
+<option value="by_name_37">[Sales Target]</option>
+<option value="by_name_38">[Sales vs Target %]</option>
+<option value="by_name_39">[Shops Visited]</option>
+<option value="by_name_40">[Units]</option>
+<option value="by_name_41">[Visit Count]</option>
+<option value="by_name_42">[Visit Coverage %]</option>
+</optgroup>
+</select>
+<div class="name-result" id="by_name_0" data-announce="Calendar: 11 slides break if this name changes.">
+<p class="summary">11 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-2">Field Visit Review 2: Visits and orders by region</a></li>
+<li><a href="#field-visit-review-3">Field Visit Review 3: Shop coverage, last 8 weeks</a></li>
+<li><a href="#field-visit-review-4">Field Visit Review 4: Display compliance by region</a></li>
+<li><a href="#field-visit-review-5">Field Visit Review 5: Lowest display compliance</a></li>
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+<li><a href="#weekly-sales-review-3">Weekly Sales Review 3: Net sales, last 8 weeks</a></li>
+<li><a href="#weekly-sales-review-4">Weekly Sales Review 4: Sales by category</a></li>
+<li><a href="#weekly-sales-review-5">Weekly Sales Review 5: Top 5 products</a></li>
+<li><a href="#weekly-sales-review-6">Weekly Sales Review 6: Discount rate by channel</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_1" data-announce="Products: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-4">Weekly Sales Review 4: Sales by category</a></li>
+<li><a href="#weekly-sales-review-5">Weekly Sales Review 5: Top 5 products</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_2" data-announce="Sales: 6 slides break if this name changes.">
+<p class="summary">6 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+<li><a href="#weekly-sales-review-3">Weekly Sales Review 3: Net sales, last 8 weeks</a></li>
+<li><a href="#weekly-sales-review-4">Weekly Sales Review 4: Sales by category</a></li>
+<li><a href="#weekly-sales-review-5">Weekly Sales Review 5: Top 5 products</a></li>
+<li><a href="#weekly-sales-review-6">Weekly Sales Review 6: Discount rate by channel</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_3" data-announce="Shops: 8 slides break if this name changes.">
+<p class="summary">8 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-2">Field Visit Review 2: Visits and orders by region</a></li>
+<li><a href="#field-visit-review-3">Field Visit Review 3: Shop coverage, last 8 weeks</a></li>
+<li><a href="#field-visit-review-4">Field Visit Review 4: Display compliance by region</a></li>
+<li><a href="#field-visit-review-5">Field Visit Review 5: Lowest display compliance</a></li>
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+<li><a href="#weekly-sales-review-6">Weekly Sales Review 6: Discount rate by channel</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_4" data-announce="Visits: 5 slides break if this name changes.">
+<p class="summary">5 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-2">Field Visit Review 2: Visits and orders by region</a></li>
+<li><a href="#field-visit-review-3">Field Visit Review 3: Shop coverage, last 8 weeks</a></li>
+<li><a href="#field-visit-review-4">Field Visit Review 4: Display compliance by region</a></li>
+<li><a href="#field-visit-review-5">Field Visit Review 5: Lowest display compliance</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_5" data-announce="Calendar[Date]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_6" data-announce="Calendar[Week Number]: 11 slides break if this name changes.">
+<p class="summary">11 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-2">Field Visit Review 2: Visits and orders by region</a></li>
+<li><a href="#field-visit-review-3">Field Visit Review 3: Shop coverage, last 8 weeks</a></li>
+<li><a href="#field-visit-review-4">Field Visit Review 4: Display compliance by region</a></li>
+<li><a href="#field-visit-review-5">Field Visit Review 5: Lowest display compliance</a></li>
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+<li><a href="#weekly-sales-review-3">Weekly Sales Review 3: Net sales, last 8 weeks</a></li>
+<li><a href="#weekly-sales-review-4">Weekly Sales Review 4: Sales by category</a></li>
+<li><a href="#weekly-sales-review-5">Weekly Sales Review 5: Top 5 products</a></li>
+<li><a href="#weekly-sales-review-6">Weekly Sales Review 6: Discount rate by channel</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_7" data-announce="Calendar[Week Start]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-3">Field Visit Review 3: Shop coverage, last 8 weeks</a></li>
+<li><a href="#weekly-sales-review-3">Weekly Sales Review 3: Net sales, last 8 weeks</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_8" data-announce="Products[Category]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-4">Weekly Sales Review 4: Sales by category</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_9" data-announce="Products[Product Name]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-5">Weekly Sales Review 5: Top 5 products</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_10" data-announce="Sales[Cost Amount]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-3">Weekly Sales Review 3: Net sales, last 8 weeks</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_11" data-announce="Sales[Discount Amount]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-6">Weekly Sales Review 6: Discount rate by channel</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_12" data-announce="Sales[Gross Amount]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-6">Weekly Sales Review 6: Discount rate by channel</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_13" data-announce="Sales[Line Margin]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-3">Weekly Sales Review 3: Net sales, last 8 weeks</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_14" data-announce="Sales[Net Amount]: 5 slides break if this name changes.">
+<p class="summary">5 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+<li><a href="#weekly-sales-review-3">Weekly Sales Review 3: Net sales, last 8 weeks</a></li>
+<li><a href="#weekly-sales-review-4">Weekly Sales Review 4: Sales by category</a></li>
+<li><a href="#weekly-sales-review-5">Weekly Sales Review 5: Top 5 products</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_15" data-announce="Sales[Units]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-5">Weekly Sales Review 5: Top 5 products</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_16" data-announce="Shops[Channel]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-5">Field Visit Review 5: Lowest display compliance</a></li>
+<li><a href="#weekly-sales-review-6">Weekly Sales Review 6: Discount rate by channel</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_17" data-announce="Shops[Region]: 3 slides break if this name changes.">
+<p class="summary">3 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-2">Field Visit Review 2: Visits and orders by region</a></li>
+<li><a href="#field-visit-review-4">Field Visit Review 4: Display compliance by region</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_18" data-announce="Shops[Shop Key]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-3">Field Visit Review 3: Shop coverage, last 8 weeks</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_19" data-announce="Shops[Shop Name]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-5">Field Visit Review 5: Lowest display compliance</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_20" data-announce="Shops[Weekly Target]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_21" data-announce="Visits[Displays Checked]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-4">Field Visit Review 4: Display compliance by region</a></li>
+<li><a href="#field-visit-review-5">Field Visit Review 5: Lowest display compliance</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_22" data-announce="Visits[Displays Compliant]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-4">Field Visit Review 4: Display compliance by region</a></li>
+<li><a href="#field-visit-review-5">Field Visit Review 5: Lowest display compliance</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_23" data-announce="Visits[Duration Minutes]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_24" data-announce="Visits[Order Taken]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-2">Field Visit Review 2: Visits and orders by region</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_25" data-announce="Visits[Shop Key]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-3">Field Visit Review 3: Shop coverage, last 8 weeks</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_26" data-announce="[Avg Visit Minutes]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_27" data-announce="[Discount %]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-6">Weekly Sales Review 6: Discount rate by channel</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_28" data-announce="[Display Compliance %]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-4">Field Visit Review 4: Display compliance by region</a></li>
+<li><a href="#field-visit-review-5">Field Visit Review 5: Lowest display compliance</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_29" data-announce="[Gross Margin %]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-3">Weekly Sales Review 3: Net sales, last 8 weeks</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_30" data-announce="[Gross Margin]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-3">Weekly Sales Review 3: Net sales, last 8 weeks</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_31" data-announce="[Gross Sales]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-6">Weekly Sales Review 6: Discount rate by channel</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_32" data-announce="[Net Sales LW]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_33" data-announce="[Net Sales vs LW %]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_34" data-announce="[Net Sales]: 5 slides break if this name changes.">
+<p class="summary">5 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+<li><a href="#weekly-sales-review-3">Weekly Sales Review 3: Net sales, last 8 weeks</a></li>
+<li><a href="#weekly-sales-review-4">Weekly Sales Review 4: Sales by category</a></li>
+<li><a href="#weekly-sales-review-5">Weekly Sales Review 5: Top 5 products</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_35" data-announce="[Order Rate %]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_36" data-announce="[Orders Taken]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-2">Field Visit Review 2: Visits and orders by region</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_37" data-announce="[Sales Target]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_38" data-announce="[Sales vs Target %]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">Weekly Sales Review 1: This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">Weekly Sales Review 2: Net sales by region</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_39" data-announce="[Shops Visited]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-3">Field Visit Review 3: Shop coverage, last 8 weeks</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_40" data-announce="[Units]: 1 slide breaks if this name changes.">
+<p class="summary">1 slide breaks if this name changes.</p>
+<ul class="links">
+<li><a href="#weekly-sales-review-5">Weekly Sales Review 5: Top 5 products</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_41" data-announce="[Visit Count]: 3 slides break if this name changes.">
+<p class="summary">3 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-2">Field Visit Review 2: Visits and orders by region</a></li>
+<li><a href="#field-visit-review-5">Field Visit Review 5: Lowest display compliance</a></li>
+</ul>
+</div>
+<div class="name-result" id="by_name_42" data-announce="[Visit Coverage %]: 2 slides break if this name changes.">
+<p class="summary">2 slides break if this name changes.</p>
+<ul class="links">
+<li><a href="#field-visit-review-1">Field Visit Review 1: Visits at a glance</a></li>
+<li><a href="#field-visit-review-3">Field Visit Review 3: Shop coverage, last 8 weeks</a></li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="toc no-js-only" aria-label="Slides on this page">
+<h2>Slides on this page</h2>
+<h3>Field Visit Review</h3>
+<ul class="links">
+<li><a href="#field-visit-review-1">1. Visits at a glance</a></li>
+<li><a href="#field-visit-review-2">2. Visits and orders by region</a></li>
+<li><a href="#field-visit-review-3">3. Shop coverage, last 8 weeks</a></li>
+<li><a href="#field-visit-review-4">4. Display compliance by region</a></li>
+<li><a href="#field-visit-review-5">5. Lowest display compliance</a></li>
+</ul>
+<h3>Weekly Sales Review</h3>
+<ul class="links">
+<li><a href="#weekly-sales-review-1">1. This week at a glance</a></li>
+<li><a href="#weekly-sales-review-2">2. Net sales by region</a></li>
+<li><a href="#weekly-sales-review-3">3. Net sales, last 8 weeks</a></li>
+<li><a href="#weekly-sales-review-4">4. Sales by category</a></li>
+<li><a href="#weekly-sales-review-5">5. Top 5 products</a></li>
+<li><a href="#weekly-sales-review-6">6. Discount rate by channel</a></li>
+</ul>
+</nav>
+<div id="slides" tabindex="-1">
+<section class="slide" id="field-visit-review-1" tabindex="-1" aria-labelledby="heading_0" data-announce="Showing slide 1 of 5 in Field Visit Review: Visits at a glance">
+<p class="eyebrow">Field Visit Review, slide 1 of 5</p>
+<h2 id="heading_0">Visits at a glance</h2>
+<p class="built">Built by <code>reports/visit_activity.py:18</code> in function <code>visit_tiles</code>.</p>
+<p class="summary">This slide depends on 6 measures, 5 columns and 3 tables.</p>
+<div class="query">
+<h3>Query <code>visit_headline</code></h3>
+<p class="meta">Written at <code>reports/visit_activity.py:22</code>, called at line 21.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query visit_headline"><code>EVALUATE
+CALCULATETABLE (
+    ROW ( "Visit Count", [Visit Count], "Shops Visited", [Shops Visited], "Visit Coverage %", [Visit Coverage %], "Order Rate %", [Order Rate %] ),
+    'Calendar'[Week Number] = ?
+)</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Visit Count]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:60</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Visit Count]"><code>COUNTROWS ( Visits )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-table">TABLE</span> <code class="label">Visits</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:1</code>.</p>
+<p class="meta">Loaded from <code>visits.csv</code>.</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Shops Visited]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:64</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Shops Visited]"><code>DISTINCTCOUNT ( Visits[Shop Key] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Visits[Shop Key]</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:15</code>.</p>
+<p class="meta">Table <code>Visits</code>, loaded from <code>visits.csv</code> (column <code>shop_key</code>, int64).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Visit Coverage %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:69</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Visit Coverage %]"><code>DIVIDE ( [Shops Visited], DISTINCTCOUNT ( Shops[Shop Key] ) )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Shops Visited]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Shops[Shop Key]</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:3</code>.</p>
+<p class="meta">Table <code>Shops</code>, loaded from <code>shops.csv</code> (column <code>shop_key</code>, int64).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Order Rate %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:77</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Order Rate %]"><code>DIVIDE ( [Orders Taken], [Visit Count] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Orders Taken]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:73</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Orders Taken]"><code>CALCULATE ( [Visit Count], Visits[Order Taken] = 1 )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Visit Count]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Visits[Order Taken]</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:33</code>.</p>
+<p class="meta">Table <code>Visits</code>, loaded from <code>visits.csv</code> (column <code>order_taken</code>, int64).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Visit Count]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>average_visit_minutes</code></h3>
+<p class="meta">Written at <code>reports/shared.py:141</code>, called at line 140.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query average_visit_minutes"><code>EVALUATE
+CALCULATETABLE ( ROW ( "Avg Visit Minutes", [Avg Visit Minutes] ), 'Calendar'[Week Number] = ? )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Avg Visit Minutes]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:86</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Avg Visit Minutes]"><code>AVERAGE ( Visits[Duration Minutes] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Visits[Duration Minutes]</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:26</code>.</p>
+<p class="meta">Table <code>Visits</code>, loaded from <code>visits.csv</code> (column <code>duration_minutes</code>, int64).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="slide" id="field-visit-review-2" tabindex="-1" aria-labelledby="heading_1" data-announce="Showing slide 2 of 5 in Field Visit Review: Visits and orders by region">
+<p class="eyebrow">Field Visit Review, slide 2 of 5</p>
+<h2 id="heading_1">Visits and orders by region</h2>
+<p class="built">Built by <code>reports/visit_activity.py:35</code> in function <code>region_visits</code>.</p>
+<p class="summary">This slide depends on 2 measures, 3 columns and 3 tables.</p>
+<div class="query">
+<h3>Query <code>visits_by_region</code></h3>
+<p class="meta">Written at <code>reports/visit_activity.py:38</code>, called at line 37.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query visits_by_region"><code>EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( Shops[Region], "Visit Count", [Visit Count], "Orders Taken", [Orders Taken] ),
+    'Calendar'[Week Number] = ?
+)
+ORDER BY [Visit Count] DESC</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Shops[Region]</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:15</code>.</p>
+<p class="meta">Table <code>Shops</code>, loaded from <code>shops.csv</code> (column <code>region</code>, string).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Visit Count]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:60</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Visit Count]"><code>COUNTROWS ( Visits )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-table">TABLE</span> <code class="label">Visits</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:1</code>.</p>
+<p class="meta">Loaded from <code>visits.csv</code>.</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Orders Taken]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:73</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Orders Taken]"><code>CALCULATE ( [Visit Count], Visits[Order Taken] = 1 )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Visit Count]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Visits[Order Taken]</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:33</code>.</p>
+<p class="meta">Table <code>Visits</code>, loaded from <code>visits.csv</code> (column <code>order_taken</code>, int64).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="slide" id="field-visit-review-3" tabindex="-1" aria-labelledby="heading_2" data-announce="Showing slide 3 of 5 in Field Visit Review: Shop coverage, last 8 weeks">
+<p class="eyebrow">Field Visit Review, slide 3 of 5</p>
+<h2 id="heading_2">Shop coverage, last 8 weeks</h2>
+<p class="built">Built by <code>reports/visit_activity.py:50</code> in function <code>coverage_trend</code>.</p>
+<p class="summary">This slide depends on 2 measures, 4 columns and 3 tables.</p>
+<div class="query">
+<h3>Query <code>coverage_by_week</code></h3>
+<p class="meta">Written at <code>reports/visit_activity.py:53</code>, called at line 52.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query coverage_by_week"><code>EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( 'Calendar'[Week Number], 'Calendar'[Week Start], "Visit Coverage %", [Visit Coverage %] ),
+    'Calendar'[Week Number] &gt; ? - 8 &amp;&amp; 'Calendar'[Week Number] &lt;= ?
+)
+ORDER BY 'Calendar'[Week Number]</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Start]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:16</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_start</code>, dateTime).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Visit Coverage %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:69</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Visit Coverage %]"><code>DIVIDE ( [Shops Visited], DISTINCTCOUNT ( Shops[Shop Key] ) )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Shops Visited]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:64</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Shops Visited]"><code>DISTINCTCOUNT ( Visits[Shop Key] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Visits[Shop Key]</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:15</code>.</p>
+<p class="meta">Table <code>Visits</code>, loaded from <code>visits.csv</code> (column <code>shop_key</code>, int64).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Shops[Shop Key]</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:3</code>.</p>
+<p class="meta">Table <code>Shops</code>, loaded from <code>shops.csv</code> (column <code>shop_key</code>, int64).</p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="slide" id="field-visit-review-4" tabindex="-1" aria-labelledby="heading_3" data-announce="Showing slide 4 of 5 in Field Visit Review: Display compliance by region">
+<p class="eyebrow">Field Visit Review, slide 4 of 5</p>
+<h2 id="heading_3">Display compliance by region</h2>
+<p class="built">Built by <code>reports/display_checks.py:14</code> in function <code>region_compliance</code>.</p>
+<p class="summary">This slide depends on 1 measure, 4 columns and 3 tables.</p>
+<div class="query">
+<h3>Query <code>compliance_by_region</code></h3>
+<p class="meta">Written at <code>reports/display_checks.py:17</code>, called at line 16.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query compliance_by_region"><code>EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( Shops[Region], "Display Compliance %", [Display Compliance %] ),
+    'Calendar'[Week Number] = ?
+)
+ORDER BY [Display Compliance %] DESC</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Shops[Region]</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:15</code>.</p>
+<p class="meta">Table <code>Shops</code>, loaded from <code>shops.csv</code> (column <code>region</code>, string).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Display Compliance %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:82</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Display Compliance %]"><code>DIVIDE ( SUM ( Visits[Displays Compliant] ), SUM ( Visits[Displays Checked] ) )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Visits[Displays Compliant]</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:45</code>.</p>
+<p class="meta">Table <code>Visits</code>, loaded from <code>visits.csv</code> (column <code>displays_compliant</code>, int64).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Visits[Displays Checked]</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:39</code>.</p>
+<p class="meta">Table <code>Visits</code>, loaded from <code>visits.csv</code> (column <code>displays_checked</code>, int64).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="slide" id="field-visit-review-5" tabindex="-1" aria-labelledby="heading_4" data-announce="Showing slide 5 of 5 in Field Visit Review: Lowest display compliance">
+<p class="eyebrow">Field Visit Review, slide 5 of 5</p>
+<h2 id="heading_4">Lowest display compliance</h2>
+<p class="built">Built by <code>reports/display_checks.py:29</code> in function <code>lowest_compliance</code>.</p>
+<p class="summary">This slide depends on 2 measures, 5 columns and 3 tables.</p>
+<div class="query">
+<h3>Query <code>lowest_compliance</code></h3>
+<p class="meta">Written at <code>reports/display_checks.py:32</code>, called at line 31.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query lowest_compliance"><code>EVALUATE
+TOPN (
+    5,
+    CALCULATETABLE ( SUMMARIZECOLUMNS ( Shops[Shop Name], Shops[Channel], "Display Compliance %", [Display Compliance %], "Visit Count", [Visit Count] ), 'Calendar'[Week Number] = ? ),
+    [Display Compliance %], ASC, Shops[Shop Name], ASC
+)
+ORDER BY [Display Compliance %] ASC, Shops[Shop Name] ASC</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Shops[Shop Name]</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:10</code>.</p>
+<p class="meta">Table <code>Shops</code>, loaded from <code>shops.csv</code> (column <code>shop_name</code>, string).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Shops[Channel]</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:20</code>.</p>
+<p class="meta">Table <code>Shops</code>, loaded from <code>shops.csv</code> (column <code>channel</code>, string).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Display Compliance %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:82</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Display Compliance %]"><code>DIVIDE ( SUM ( Visits[Displays Compliant] ), SUM ( Visits[Displays Checked] ) )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Visits[Displays Compliant]</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:45</code>.</p>
+<p class="meta">Table <code>Visits</code>, loaded from <code>visits.csv</code> (column <code>displays_compliant</code>, int64).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Visits[Displays Checked]</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:39</code>.</p>
+<p class="meta">Table <code>Visits</code>, loaded from <code>visits.csv</code> (column <code>displays_checked</code>, int64).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Visit Count]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:60</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Visit Count]"><code>COUNTROWS ( Visits )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-table">TABLE</span> <code class="label">Visits</code></div>
+<p class="meta">Defined at <code>model/tables/Visits.tmdl:1</code>.</p>
+<p class="meta">Loaded from <code>visits.csv</code>.</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="slide" id="weekly-sales-review-1" tabindex="-1" aria-labelledby="heading_5" data-announce="Showing slide 1 of 6 in Weekly Sales Review: This week at a glance">
+<p class="eyebrow">Weekly Sales Review, slide 1 of 6</p>
+<h2 id="heading_5">This week at a glance</h2>
+<p class="built">Built by <code>reports/weekly_sales.py:20</code> in function <code>headline</code>.</p>
+<p class="summary">This slide depends on 7 measures, 6 columns and 3 tables.</p>
+<div class="query">
+<h3>Query <code>headline</code></h3>
+<p class="meta">Written at <code>reports/weekly_sales.py:23</code>, called at line 22.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query headline"><code>EVALUATE
+// One row for the latest week. The old name of [Net Sales] was [Net Revenue].
+CALCULATETABLE (
+    ROW ( "Net Sales", [Net Sales], "Net Sales vs LW %", [Net Sales vs LW %], "Gross Margin %", [Gross Margin %], "Sales vs Target %", [Sales vs Target %] ),
+    'Calendar'[Week Number] = ?
+)</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:3</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Net Sales]"><code>SUM ( Sales[Net Amount] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Net Amount]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:45</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (column <code>net_amount</code>, double).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales vs LW %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:42</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Net Sales vs LW %]"><code>DIVIDE ( [Net Sales] - [Net Sales LW], [Net Sales LW] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales LW]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:33</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Net Sales LW]"><code>// Same days, seven days earlier
+CALCULATE (
+	[Net Sales],
+	DATEADD ( 'Calendar'[Date], -7, DAY )
+)</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Date]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:3</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>date</code>, dateTime).</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Gross Margin %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:24</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Gross Margin %]"><code>DIVIDE ( [Gross Margin], [Net Sales] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Gross Margin]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:20</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Gross Margin]"><code>SUM ( Sales[Line Margin] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Line Margin]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:58</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (double).</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of Sales[Line Margin]"><code>[Net Amount] - [Cost Amount]</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Net Amount]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Cost Amount]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:51</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (column <code>cost_amount</code>, double).</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Sales vs Target %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:56</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Sales vs Target %]"><code>DIVIDE ( [Net Sales], [Sales Target] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Sales Target]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:47</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Sales Target]"><code>VAR WeeksInView = DISTINCTCOUNT ( 'Calendar'[Week Number] )
+VAR WeeklyTarget = SUMX ( Shops, [Weekly Target] )
+RETURN
+	WeeklyTarget * WeeksInView</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-table">TABLE</span> <code class="label">Shops</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:1</code>.</p>
+<p class="meta">Loaded from <code>shops.csv</code>.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Shops[Weekly Target]</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:31</code>.</p>
+<p class="meta">Table <code>Shops</code>, loaded from <code>shops.csv</code> (column <code>weekly_target</code>, double).</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="slide" id="weekly-sales-review-2" tabindex="-1" aria-labelledby="heading_6" data-announce="Showing slide 2 of 6 in Weekly Sales Review: Net sales by region">
+<p class="eyebrow">Weekly Sales Review, slide 2 of 6</p>
+<h2 id="heading_6">Net sales by region</h2>
+<p class="built">Built by <code>reports/weekly_sales.py:36</code> in function <code>region_sales</code>.</p>
+<p class="summary">This slide depends on 4 measures, 5 columns and 3 tables.</p>
+<div class="query">
+<h3>Query <code>sales_by_region</code></h3>
+<p class="meta">Written at <code>reports/weekly_sales.py:39</code>, called at line 38.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query sales_by_region"><code>EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( Shops[Region], "Net Sales", [Net Sales], "Net Sales LW", [Net Sales LW], "Sales vs Target %", [Sales vs Target %] ),
+    'Calendar'[Week Number] = ?
+)
+ORDER BY [Net Sales] DESC</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Shops[Region]</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:15</code>.</p>
+<p class="meta">Table <code>Shops</code>, loaded from <code>shops.csv</code> (column <code>region</code>, string).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:3</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Net Sales]"><code>SUM ( Sales[Net Amount] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Net Amount]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:45</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (column <code>net_amount</code>, double).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales LW]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:33</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Net Sales LW]"><code>// Same days, seven days earlier
+CALCULATE (
+	[Net Sales],
+	DATEADD ( 'Calendar'[Date], -7, DAY )
+)</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Date]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:3</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>date</code>, dateTime).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Sales vs Target %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:56</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Sales vs Target %]"><code>DIVIDE ( [Net Sales], [Sales Target] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Sales Target]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:47</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Sales Target]"><code>VAR WeeksInView = DISTINCTCOUNT ( 'Calendar'[Week Number] )
+VAR WeeklyTarget = SUMX ( Shops, [Weekly Target] )
+RETURN
+	WeeklyTarget * WeeksInView</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-table">TABLE</span> <code class="label">Shops</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:1</code>.</p>
+<p class="meta">Loaded from <code>shops.csv</code>.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Shops[Weekly Target]</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:31</code>.</p>
+<p class="meta">Table <code>Shops</code>, loaded from <code>shops.csv</code> (column <code>weekly_target</code>, double).</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="slide" id="weekly-sales-review-3" tabindex="-1" aria-labelledby="heading_7" data-announce="Showing slide 3 of 6 in Weekly Sales Review: Net sales, last 8 weeks">
+<p class="eyebrow">Weekly Sales Review, slide 3 of 6</p>
+<h2 id="heading_7">Net sales, last 8 weeks</h2>
+<p class="built">Built by <code>reports/weekly_sales.py:52</code> in function <code>weekly_trend</code>.</p>
+<p class="summary">This slide depends on 3 measures, 5 columns and 2 tables.</p>
+<div class="query">
+<h3>Query <code>weekly_trend</code></h3>
+<p class="meta">Written at <code>reports/weekly_sales.py:56</code>, called at line 55.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query weekly_trend"><code>EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( 'Calendar'[Week Number], 'Calendar'[Week Start], "Net Sales", [Net Sales], "Gross Margin %", [Gross Margin %] ),
+    'Calendar'[Week Number] &gt; ? - 8 &amp;&amp; 'Calendar'[Week Number] &lt;= ?
+)
+ORDER BY 'Calendar'[Week Number]</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Start]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:16</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_start</code>, dateTime).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:3</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Net Sales]"><code>SUM ( Sales[Net Amount] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Net Amount]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:45</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (column <code>net_amount</code>, double).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Gross Margin %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:24</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Gross Margin %]"><code>DIVIDE ( [Gross Margin], [Net Sales] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Gross Margin]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:20</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Gross Margin]"><code>SUM ( Sales[Line Margin] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Line Margin]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:58</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (double).</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of Sales[Line Margin]"><code>[Net Amount] - [Cost Amount]</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Net Amount]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Cost Amount]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:51</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (column <code>cost_amount</code>, double).</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Shown above.</p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="slide" id="weekly-sales-review-4" tabindex="-1" aria-labelledby="heading_8" data-announce="Showing slide 4 of 6 in Weekly Sales Review: Sales by category">
+<p class="eyebrow">Weekly Sales Review, slide 4 of 6</p>
+<h2 id="heading_8">Sales by category</h2>
+<p class="built">Built by <code>reports/product_mix.py:29</code> in function <code>category_mix</code>.</p>
+<p class="summary">This slide depends on 1 measure, 3 columns and 3 tables.</p>
+<div class="query">
+<h3>Query <code>sales_by_category</code></h3>
+<p class="meta">Written at <code>reports/product_mix.py:16</code>, called at line 31.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query sales_by_category"><code>-- Product mix, one week at a time
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( Products[Category], "Net Sales", [Net Sales] ),
+    'Calendar'[Week Number] = ?
+)
+ORDER BY [Net Sales] DESC</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Products[Category]</code></div>
+<p class="meta">Defined at <code>model/tables/Products.tmdl:15</code>.</p>
+<p class="meta">Table <code>Products</code>, loaded from <code>products.csv</code> (column <code>category</code>, string).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:3</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Net Sales]"><code>SUM ( Sales[Net Amount] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Net Amount]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:45</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (column <code>net_amount</code>, double).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="slide" id="weekly-sales-review-5" tabindex="-1" aria-labelledby="heading_9" data-announce="Showing slide 5 of 6 in Weekly Sales Review: Top 5 products">
+<p class="eyebrow">Weekly Sales Review, slide 5 of 6</p>
+<h2 id="heading_9">Top 5 products</h2>
+<p class="built">Built by <code>reports/product_mix.py:42</code> in function <code>top_products</code>.</p>
+<p class="summary">This slide depends on 2 measures, 4 columns and 3 tables.</p>
+<div class="query">
+<h3>Query <code>top_products</code></h3>
+<p class="meta">Written at <code>reports/product_mix.py:16</code>, called at line 44.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query top_products"><code>-- Product mix, one week at a time
+EVALUATE
+TOPN (
+    5,
+    CALCULATETABLE ( SUMMARIZECOLUMNS ( Products[Product Name], "Net Sales", [Net Sales], "Units", [Units] ), 'Calendar'[Week Number] = ? ),
+    [Net Sales], DESC
+)
+ORDER BY [Net Sales] DESC</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Products[Product Name]</code></div>
+<p class="meta">Defined at <code>model/tables/Products.tmdl:10</code>.</p>
+<p class="meta">Table <code>Products</code>, loaded from <code>products.csv</code> (column <code>product_name</code>, string).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Net Sales]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:3</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Net Sales]"><code>SUM ( Sales[Net Amount] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Net Amount]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:45</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (column <code>net_amount</code>, double).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Units]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:11</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Units]"><code>SUM ( Sales[Units] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Units]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:27</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (column <code>units</code>, int64).</p>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="slide" id="weekly-sales-review-6" tabindex="-1" aria-labelledby="heading_10" data-announce="Showing slide 6 of 6 in Weekly Sales Review: Discount rate by channel">
+<p class="eyebrow">Weekly Sales Review, slide 6 of 6</p>
+<h2 id="heading_10">Discount rate by channel</h2>
+<p class="built">Built by <code>reports/product_mix.py:58</code> in function <code>channel_discount</code>.</p>
+<p class="summary">This slide depends on 2 measures, 4 columns and 3 tables.</p>
+<div class="query">
+<h3>Query <code>discount_by_channel</code></h3>
+<p class="meta">Written at <code>reports/product_mix.py:60</code>, called at line 60.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query discount_by_channel"><code>EVALUATE
+-- Discount as a share of gross sales
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( Shops[Channel], "Discount %", [Discount %] ),
+    'Calendar'[Week Number] = ?
+)
+ORDER BY [Discount %] DESC</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Shops[Channel]</code></div>
+<p class="meta">Defined at <code>model/tables/Shops.tmdl:20</code>.</p>
+<p class="meta">Table <code>Shops</code>, loaded from <code>shops.csv</code> (column <code>channel</code>, string).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Discount %]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:28</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Discount %]"><code>DIVIDE ( SUM ( Sales[Discount Amount] ), [Gross Sales] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Discount Amount]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:39</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (column <code>discount_amount</code>, double).</p>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-measure">MEASURE</span> <code class="label">[Gross Sales]</code></div>
+<p class="meta">Defined at <code>model/tables/Measures.tmdl:7</code>.</p>
+<details><summary>Show the DAX</summary><pre tabindex="0" role="region" aria-label="DAX of [Gross Sales]"><code>SUM ( Sales[Gross Amount] )</code></pre></details>
+<p class="uses-label">Uses</p>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Sales[Gross Amount]</code></div>
+<p class="meta">Defined at <code>model/tables/Sales.tmdl:33</code>.</p>
+<p class="meta">Table <code>Sales</code>, loaded from <code>sales.csv</code> (column <code>gross_amount</code>, double).</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+<div class="query">
+<h3>Query <code>latest_week</code></h3>
+<p class="meta">Written at <code>reports/shared.py:36</code>, called at line 124.</p>
+<details><summary>Show the DAX this script sends</summary><pre tabindex="0" role="region" aria-label="DAX sent by query latest_week"><code>EVALUATE ROW ( "Week", MAX ( 'Calendar'[Week Number] ) )</code></pre></details>
+<h4>Asks the model for</h4>
+<ul class="tree">
+<li class="node">
+<div class="node-head"><span class="badge badge-column">COLUMN</span> <code class="label">Calendar[Week Number]</code></div>
+<p class="meta">Defined at <code>model/tables/Calendar.tmdl:10</code>.</p>
+<p class="meta">Table <code>Calendar</code>, loaded from <code>calendar.csv</code> (column <code>week_number</code>, int64).</p>
+</li>
+</ul>
+</div>
+</section>
+</div>
+</main>
+<footer><p>Made by <code>python -m lineage_check --page docs/index.html</code> from the model and report scripts in this repository. All names and figures are invented.</p></footer>
+</div>
+<script>
+(function () {
+  var picker = document.getElementById('slide-picker');
+  var cards = document.querySelectorAll('#slides .slide');
+  var prev = document.getElementById('prev-slide');
+  var next = document.getElementById('next-slide');
+  var live = document.getElementById('live-status');
+  var names = document.getElementById('name-picker');
+  var skip = document.getElementById('skip-link');
+  var now = -1;
+  if (!picker || !prev || !next || !live || !cards.length) { return; }
+
+  function find(id) {
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].id === id) { return i; }
+    }
+    return -1;
+  }
+
+  function show(i, byUser) {
+    if (i < 0 || i >= cards.length || i === now) { return; }
+    if (now >= 0) { cards[now].classList.remove('current'); }
+    now = i;
+    cards[i].classList.add('current');
+    picker.value = cards[i].id;
+    prev.setAttribute('aria-disabled', String(i === 0));
+    next.setAttribute('aria-disabled', String(i === cards.length - 1));
+    if (!byUser) { return; }
+    live.textContent = cards[i].getAttribute('data-announce');
+    try { history.replaceState(null, '', '#' + cards[i].id); }
+    catch (err) { location.hash = cards[i].id; }
+  }
+
+  show(Math.max(find(location.hash.slice(1)), 0), false);
+  document.documentElement.classList.add('js');
+  picker.addEventListener('change', function () { show(find(picker.value), true); });
+  prev.addEventListener('click', function () { show(now - 1, true); });
+  next.addEventListener('click', function () { show(now + 1, true); });
+  window.addEventListener('hashchange', function () {
+    var i = find(location.hash.slice(1));
+    if (i >= 0 && i !== now) { show(i, true); cards[i].focus(); }
+  });
+  if (skip) {
+    skip.addEventListener('click', function (e) { e.preventDefault(); cards[now].focus(); });
+  }
+  if (names) {
+    names.addEventListener('change', function () {
+      var shown = document.querySelector('.name-result.on');
+      var hit = document.getElementById(names.value);
+      if (shown) { shown.classList.remove('on'); }
+      if (hit) { hit.classList.add('on'); live.textContent = hit.getAttribute('data-announce'); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: python -m pip install -r requirements.txt
+
+      - name: Run the tests on the committed files
+        run: python -m pytest
+
+      - name: Build the data
+        run: python data/make_data.py
+
+      - name: Build the decks
+        run: python reports/build_decks.py
+
+      - name: Check the scripts against the model
+        run: python -m lineage_check
+
+      - name: Prove the check works
+        run: python prove_check.py
+
+      - name: Write the lookup page again
+        run: python -m lineage_check --page docs/index.html
+
+      - name: Confirm the committed data, proof and page are what the code writes
+        run: git diff --exit-code -- data artifacts docs

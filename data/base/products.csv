@@ -1,0 +1,11 @@
+product_key,product_name,category,pack_size,list_price
+1,Cola 330ml,Cola,330ml,1.10
+2,Cola 500ml,Cola,500ml,1.60
+3,Diet Cola 330ml,Cola,330ml,1.15
+4,Orange 330ml,Fruit Soft Drinks,330ml,1.00
+5,Orange 500ml,Fruit Soft Drinks,500ml,1.50
+6,Lemonade 500ml,Fruit Soft Drinks,500ml,1.30
+7,Still Water 500ml,Water,500ml,0.80
+8,Sparkling Water 500ml,Water,500ml,0.95
+9,Apple Juice 1L,Juice,1L,2.40
+10,Energy Drink 250ml,Energy,250ml,1.80

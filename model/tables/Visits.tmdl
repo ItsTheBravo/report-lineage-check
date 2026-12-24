@@ -1,0 +1,58 @@
+table Visits
+
+	column 'Visit ID'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: visit_id
+
+	column 'Visit Date'
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: visit_date
+
+	column 'Shop Key'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: shop_key
+
+	column Rep
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rep
+
+	column 'Duration Minutes'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: duration_minutes
+
+	/// 1 when the visit led to an order, otherwise 0.
+	column 'Order Taken'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: order_taken
+
+	column 'Displays Checked'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: displays_checked
+
+	column 'Displays Compliant'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: displays_compliant
+
+	partition Visits = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document ( File.Contents ( DataFolder & "visits.csv" ), [Delimiter = ",", Encoding = 65001] ),
+				    Headers = Table.PromoteHeaders ( Source, [PromoteAllScalars = true] )
+				in
+				    Headers

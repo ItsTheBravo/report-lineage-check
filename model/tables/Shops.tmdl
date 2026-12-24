@@ -1,0 +1,50 @@
+table Shops
+
+	column 'Shop Key'
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: shop_key
+
+	column 'Shop Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: shop_name
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+	column Channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel
+
+	column 'Size Band'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: size_band
+
+	/// Target net sales for one week. Set from past sales.
+	column 'Weekly Target'
+		dataType: double
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: weekly_target
+
+	column 'Opened Year'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: opened_year
+
+	partition Shops = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document ( File.Contents ( DataFolder & "shops.csv" ), [Delimiter = ",", Encoding = 65001] ),
+				    Headers = Table.PromoteHeaders ( Source, [PromoteAllScalars = true] )
+				in
+				    Headers
